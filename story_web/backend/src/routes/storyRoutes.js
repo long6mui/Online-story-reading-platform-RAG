@@ -1,0 +1,31 @@
+const express = require("express");
+const storyController = require("../controllers/storyController");
+const favoriteController = require("../controllers/favoriteController");
+const ratingController = require("../controllers/ratingController");
+const commentController = require("../controllers/commentController");
+const { authenticate, requireRole } = require("../middlewares/authMiddleware");
+
+const router = express.Router();
+router.get("/", storyController.getAllStories);
+router.get("/search", storyController.searchStories);
+router.get("/category/:category", storyController.getStoriesByType);
+router.get("/rankings", storyController.getRankings);
+router.get("/manage", authenticate, requireRole("admin", "author"), storyController.getManagedStories);
+router.get("/:id/comments", commentController.getStoryComments);
+router.post("/:id/comments", authenticate, commentController.createComment);
+router.get("/:id/engagement", authenticate, favoriteController.getEngagement);
+router.get("/:id/rating", authenticate, ratingController.getMyRating);
+router.post("/:id/favorite", authenticate, favoriteController.addFavorite);
+router.delete("/:id/favorite", authenticate, favoriteController.removeFavorite);
+router.put("/:id/rating", authenticate, ratingController.upsertRating);
+router.post("/:id/view", storyController.recordView);
+router.post("/:id/read", storyController.recordRead);
+router.get("/:id/related", storyController.getRelatedStories);
+router.put("/:id/status", authenticate, requireRole("admin", "author"), storyController.updateStatus);
+router.post("/:id/cover", authenticate, requireRole("admin", "author"), storyController.uploadCover);
+router.get("/:id", storyController.getStoryById);
+router.post("/", authenticate, requireRole("admin", "author"), storyController.createStory);
+router.put("/:id", authenticate, requireRole("admin", "author"), storyController.updateStory);
+router.delete("/:id", authenticate, requireRole("admin", "author"), storyController.deleteStory);
+
+module.exports = router;

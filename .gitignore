@@ -1,0 +1,40 @@
+# Dependencies and build output
+node_modules/
+build/
+coverage/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Runtime data: uploaded books, covers and avatars, database backups, reports
+story_web/backend/src/uploads/
+story_web/backend/scripts/backups/
+story_web/backend/scripts/reports/
+
+# Database dumps contain story text and user accounts; only the empty schema is tracked
+*.sql
+!/storyDB_sql.sql
+
+# Story text (third-party copyright)
+/doc_truyen/
+
+# Local-only course material and notes
+/Báo cáo PROJECT 2/
+/Báo cáo RAG tham khảo/
+/*.pptx
+/DANH_GIA_PROJECT.md
+/chạy.md
+
+# One-off crawler and its Python environment
+/venv-crawling/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db

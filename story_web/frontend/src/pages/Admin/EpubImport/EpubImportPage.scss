@@ -1,0 +1,46 @@
+.epub-import-page {
+  max-width: 1240px; margin: 30px auto; padding: 26px; border: 1px solid #e7dac6; border-radius: 14px; background: #fff;
+  &__heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  &__heading span { color: #b07a1c; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+  h1, h2 { margin: 4px 0; color: #44382a; font-family: var(--font-display); }
+  &__heading label, button { padding: 10px 16px; border: 0; border-radius: 7px; color: #fff; background: #9b6b16; cursor: pointer; font-weight: 700; }
+  &__heading input { display: none; }
+  &__heading .is-disabled { opacity: .55; cursor: wait; }
+  &__note { color: #887b68; }
+}
+.epub-preview { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; margin: 24px 0; padding: 22px; border: 1px solid #eadfce; border-radius: 12px; background: #fffaf0; }
+.epub-preview dl { display: grid; gap: 8px; }
+.epub-preview dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
+.epub-preview dt { color: #9b6b16; font-weight: 700; }
+.epub-preview dd { margin: 0; overflow-wrap: anywhere; }
+.epub-preview__form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.epub-preview__form label { display: grid; gap: 5px; color: #635747; font-weight: 600; }
+.epub-preview__form input, .epub-preview__form select, .epub-preview__form textarea { width: 100%; padding: 9px; border: 1px solid #ded0bb; border-radius: 6px; }
+.epub-preview__form .is-wide { grid-column: 1 / -1; }
+.epub-preview__form textarea { min-height: 80px; resize: vertical; }
+.epub-jobs { margin-top: 28px; }
+.epub-jobs article { display: grid; gap: 10px; margin-top: 12px; padding: 18px; border: 1px solid #eee4d5; border-radius: 10px; background: #fffdf9; }
+.epub-jobs__title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.epub-jobs__title div { display: grid; gap: 3px; min-width: 0; }
+.epub-jobs__title strong { overflow-wrap: anywhere; }
+.epub-jobs__title small { color: #9a8d79; }
+.epub-jobs p { margin: 0; color: #887b68; }
+.epub-jobs__error { color: #a44738; overflow-wrap: anywhere; }
+.epub-jobs__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.epub-jobs button { padding: 7px 12px; }
+.epub-jobs button.is-muted { color: #695c4a; background: #e8dfd1; }
+.epub-jobs details { padding: 8px 10px; border-radius: 7px; background: #fff7e7; }
+.epub-jobs details p { margin-top: 6px; font-size: 1.3rem; }
+.status { flex: 0 0 auto; padding: 3px 8px; border-radius: 99px; color: #765c2b; background: #f2e4c7; font-size: 1.2rem; }
+.status--completed { color: #48623c; background: #e1eddc; }
+.status--failed { color: #8d3d30; background: #f2deda; }
+.import-progress { display: grid; gap: 5px; }
+.import-progress > div:first-child { display: flex; justify-content: space-between; gap: 10px; color: #766a59; font-size: 1.3rem; }
+.import-progress__track { height: 7px; overflow: hidden; border-radius: 99px; background: #eee5d7; }
+.import-progress__track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a66e12, #d2a24d); transition: width .3s ease; }
+@media (max-width: 760px) {
+  .epub-import-page { margin: 14px; padding: 18px; }
+  .epub-import-page__heading, .epub-preview { display: grid; }
+  .epub-preview__form { grid-template-columns: 1fr; }
+  .epub-jobs__title { display: grid; }
+}

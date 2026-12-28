@@ -1,0 +1,14 @@
+.footer {
+  margin-top: 64px;
+  border-top: 1px solid #e5dac8;
+  color: #766b59;
+  background: #fff;
+
+  &__inner { padding: 30px 18px !important; }
+  &__brand { display: flex; align-items: center; gap: 12px; }
+  &__brand img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  &__brand strong { color: #3f372d; font-family: var(--font-display); font-size: 2rem; }
+  &__brand p { margin: 3px 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0; }
+  nav a { color: #8d681f; text-decoration: none; font-weight: 600; }
+}
